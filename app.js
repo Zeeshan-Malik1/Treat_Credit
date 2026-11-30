@@ -1,19 +1,22 @@
 const page = document.body.dataset.page;
-// A brief, decorative snow burst and a gentle three-note bell jingle.
+// A brief, decorative snow burst and a gentle Jingle Bells phrase.
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const snow = document.createElement('div');
   snow.className = 'festive-snow';
   snow.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 42; i++) {
     const flake = document.createElement('span');
     flake.textContent = Math.random() < .5 ? '❄' : '❅';
     flake.style.setProperty('--snow-x', `${Math.random() * 100}vw`);
-    flake.style.setProperty('--snow-delay', `${Math.random() * 180}ms`);
-    flake.style.setProperty('--snow-size', `${12 + Math.random() * 18}px`);
+    flake.style.setProperty('--snow-y', `${Math.random() * 78}vh`);
+    flake.style.setProperty('--snow-delay', `${Math.random() * 800}ms`);
+    flake.style.setProperty('--snow-size', `${17 + Math.random() * 27}px`);
+    flake.style.setProperty('--snow-duration', `${13.2 + Math.random() * .8}s`);
+    flake.style.setProperty('--snow-drift', `${-30 + Math.random() * 60}px`);
     snow.append(flake);
   }
   document.body.append(snow);
-  window.setTimeout(() => snow.remove(), 1000);
+  window.setTimeout(() => snow.remove(), 15000);
 
   let jinglePlayed = false;
   const playJingle = () => {
@@ -23,21 +26,27 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return;
       const context = new AudioContext();
-      const notes = [659.25, 783.99, 987.77];
+      // The opening Jingle Bells phrase, in C major.
+      const E4=329.63, G4=392.00, C4=261.63, D4=293.66, F4=349.23;
+      const notes = [E4,E4,E4,E4,E4,E4,E4,G4,C4,D4,E4,
+        F4,F4,F4,F4,F4,E4,E4,E4,E4,G4,G4,F4,D4,C4];
+      const beat = .2;
       notes.forEach((frequency, i) => {
-        const oscillator = context.createOscillator();
-        const gain = context.createGain();
-        const start = context.currentTime + i * .2;
-        oscillator.type = 'sine';
-        oscillator.frequency.value = frequency;
-        gain.gain.setValueAtTime(.0001, start);
-        gain.gain.exponentialRampToValueAtTime(.09, start + .025);
-        gain.gain.exponentialRampToValueAtTime(.0001, start + .48);
-        oscillator.connect(gain).connect(context.destination);
-        oscillator.start(start);
-        oscillator.stop(start + .5);
+        const start = context.currentTime + i * beat;
+        [[1,.055],[2,.018],[3.01,.008]].forEach(([partial,volume])=>{
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.value = frequency * partial;
+          gain.gain.setValueAtTime(.0001, start);
+          gain.gain.exponentialRampToValueAtTime(volume, start + .012);
+          gain.gain.exponentialRampToValueAtTime(.0001, start + .19);
+          oscillator.connect(gain).connect(context.destination);
+          oscillator.start(start);
+          oscillator.stop(start + .21);
+        });
       });
-      window.setTimeout(() => context.close(), 1200);
+      window.setTimeout(() => context.close(), 5500);
     } catch { /* Audio is optional when unavailable or blocked. */ }
   };
   try {
@@ -72,7 +81,7 @@ if(page==='menu'){
     active=(index+MENU.length)%MENU.length;
     const sheet=MENU[active];
     document.querySelector('#sheet-label').textContent=`MENU ${active+1} OF ${MENU.length}`;
-    document.querySelector('#menu-content').innerHTML=sheet.sections.map(section=>`<section class="note${active===0?' christmas-note':''}"><h2>${active===0?'<span class="christmas-icons" aria-hidden="true">🎄 ⭐</span> ':''}${section.title}${active===0?' <span class="christmas-icons" aria-hidden="true">⭐ 🍬</span>':''}</h2>${section.note?`<p class="note-description">${section.note}${section.upgrade?`<span class="note-upgrade">${section.upgrade}</span>`:''}</p>`:''}${section.items.map(([name,price,description])=>`<article class="menu-item"><div class="item-heading"><h3>${name}</h3>${price?`<span class="price-leader" aria-hidden="true"></span><span class="price">${price}</span>`:''}</div>${description?`<p>${description}</p>`:''}</article>`).join('')}</section>`).join('');
+    document.querySelector('#menu-content').innerHTML=sheet.sections.map((section,i)=>`<section class="note${active===0?' christmas-note':''}">${active===0?`<span class="christmas-sticker ${i===0?'sticker-tree':'sticker-star'}" aria-hidden="true">${i===0?'🎄':'⭐'}</span>`:''}<h2>${section.title}</h2>${section.note?`<p class="note-description">${section.note}${section.upgrade?`<span class="note-upgrade">${section.upgrade}</span>`:''}</p>`:''}${section.items.map(([name,price,description])=>`<article class="menu-item"><div class="item-heading"><h3>${name}</h3>${price?`<span class="price-leader" aria-hidden="true"></span><span class="price">${price}</span>`:''}</div>${description?`<p>${description}</p>`:''}</article>`).join('')}${active===0?`<span class="christmas-sticker ${i===0?'sticker-candy':'sticker-tree'}" aria-hidden="true">${i===0?'🍬':'🎄'}</span>`:''}</section>`).join('');
     history.replaceState(null,'',`#menu-${active+1}`);
     if(scroll)document.querySelector('.sheet-controls').scrollIntoView({block:'start'});
   }
