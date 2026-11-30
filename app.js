@@ -15,20 +15,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     flake.style.setProperty('--snow-drift', `${-30 + Math.random() * 60}px`);
     snow.append(flake);
   }
-  const caneArt = '<svg viewBox="0 0 32 48" aria-hidden="true"><path d="M22 46V15a10 10 0 0 0-20 0v5" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M22 46V15a10 10 0 0 0-20 0v5" fill="none" stroke="#d94259" stroke-width="7" stroke-dasharray="8 7" stroke-linecap="round"/></svg>';
-  [12, 38, 66, 90].forEach((x, i) => {
-    const cane = document.createElement('span');
-    cane.className = 'falling-candy-cane';
-    cane.setAttribute('aria-hidden', 'true');
-    cane.innerHTML = caneArt;
-    cane.style.setProperty('--cane-x', `${x + (Math.random() * 4 - 2)}vw`);
-    cane.style.setProperty('--cane-y', `${Math.random() * 65}vh`);
-    cane.style.setProperty('--cane-delay', `${Math.random() * 900}ms`);
-    cane.style.setProperty('--cane-duration', `${13.3 + Math.random() * .7}s`);
-    cane.style.setProperty('--snow-drift', `${-22 + Math.random() * 44}px`);
-    cane.style.setProperty('--cane-size', `${23 + Math.random() * 11}px`);
-    snow.append(cane);
-  });
   document.body.append(snow);
   window.setTimeout(() => snow.remove(), 15000);
 

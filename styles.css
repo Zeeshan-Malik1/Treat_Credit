@@ -96,8 +96,6 @@
 .sticker-tree{top:-28px;right:20px;font-size:64px;transform:rotate(12deg)}
 .sticker-cane{right:16px;bottom:-32px;width:54px;height:78px;transform:rotate(18deg)}
 .sticker-cane svg{width:100%;height:100%;overflow:visible}
-.falling-candy-cane{position:absolute;left:var(--cane-x);top:var(--cane-y);z-index:1;width:var(--cane-size);aspect-ratio:2 / 3;pointer-events:none;filter:drop-shadow(0 2px 3px #53616d88);animation:snow-burst var(--cane-duration) linear var(--cane-delay) forwards;will-change:transform,opacity}
-.falling-candy-cane svg{width:100%;height:100%;overflow:visible}
 @media(prefers-reduced-motion:reduce){.festive-snow{display:none}}
 @media(max-width:600px){.christmas-sticker{font-size:55px}.sticker-star{top:-16px;left:8px}.sticker-tree{top:-18px;right:8px;font-size:51px}.sticker-cane{right:8px;bottom:-24px;width:44px;height:64px}}
 
