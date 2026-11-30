@@ -111,13 +111,11 @@ const christmasItems = [
  ['Chocolate orange waffle','A warm Belgian waffle, drizzled with milk chocolate sauce, topped with Terry’s chocolate orange.'],
  ['After eight waffle','A warm Belgian waffle, drizzled with milk chocolate sauce, topped with after eights.'],
  ['Chocolate orange crepe','A warm crepe, drizzled with milk chocolate sauce, topped with Terry’s chocolate orange.'],
- ['After eight crepe','A warm crepe, drizzled with milk chocolate sauce, topped with after eights.']
-].map(([name,description])=>[name,'£7',`${description} ${served}`]);
+ ['After eight crepe','A warm crepe, drizzled with milk chocolate sauce, topped with after eights.'],
+ ['Chocolate Orange hot chocolate','Velvety hot chocolate, with orange syrup, topped with whipped cream and Terry’s chocolate orange.'],
+ ['After Eight hot chocolate','Velvety hot chocolate, with mint syrup, topped with whipped cream and after eights.']
+].map(([name,description])=>[name,name.toLowerCase().includes('hot chocolate')?'£5':'£7',`${description} ${served}`]);
 const christmasMenu={label:'Christmas menu',sections:[
- {title:'Christmas Menu',items:christmasItems},
- {title:'Christmas Hot Chocolate',items:[
-  ['Chocolate Orange','£5','Velvety hot chocolate, with orange syrup, topped with whipped cream and Terry’s chocolate orange.'],
-  ['After Eight','£5','Velvety hot chocolate, with mint syrup, topped with whipped cream and after eights.']
- ]}
+ {title:'Christmas Menu',items:christmasItems}
 ]};
 const MENU = [christmasMenu,...categoryOrder.map(title => ({label: title, sections: [menuSections.find(section => section.title === title)]}))];
