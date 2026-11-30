@@ -93,12 +93,13 @@
 .christmas-note .note-description,.christmas-note .menu-item{position:relative;z-index:1;text-align:left}
 .christmas-sticker{position:absolute;z-index:0;pointer-events:none;user-select:none;font-family:Arial,sans-serif;font-size:68px;line-height:1;filter:drop-shadow(0 3px 0 #fffaf4) drop-shadow(2px 7px 5px #48231066)}
 .sticker-star{top:-24px;left:18px;transform:rotate(-14deg)}
+.sticker-tree{top:-28px;right:20px;font-size:64px;transform:rotate(12deg)}
 .sticker-cane{right:16px;bottom:-32px;width:54px;height:78px;transform:rotate(18deg)}
 .sticker-cane svg{width:100%;height:100%;overflow:visible}
 .falling-candy-cane{position:absolute;left:var(--cane-x);top:var(--cane-y);z-index:1;width:var(--cane-size);aspect-ratio:2 / 3;pointer-events:none;filter:drop-shadow(0 2px 3px #53616d88);animation:snow-burst var(--cane-duration) linear var(--cane-delay) forwards;will-change:transform,opacity}
 .falling-candy-cane svg{width:100%;height:100%;overflow:visible}
 @media(prefers-reduced-motion:reduce){.festive-snow{display:none}}
-@media(max-width:600px){.christmas-sticker{font-size:55px}.sticker-star{top:-16px;left:8px}.sticker-cane{right:8px;bottom:-24px;width:44px;height:64px}}
+@media(max-width:600px){.christmas-sticker{font-size:55px}.sticker-star{top:-16px;left:8px}.sticker-tree{top:-18px;right:8px;font-size:51px}.sticker-cane{right:8px;bottom:-24px;width:44px;height:64px}}
 
 /* One category per menu page, with centered text-only calls to action. */
 #menu-content{grid-template-columns:minmax(0,1fr);max-width:650px}
