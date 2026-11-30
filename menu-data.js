@@ -1,6 +1,6 @@
 // Transcribed from the supplied menu1–menu5.jpeg files. Prices retain source formatting.
 const served='Served with soft serve ice cream and whipped cream.';
-const flavours=['Milk Chocolate & Strawberry','White Chocolate & Strawberry','Kinder Bueno','Magic Stars','Maltesers','Rolo','Oreo','Biscoff','Pistachio','Ferrero Rocher','Kanafa','Kanafa & Strawberry','Kanafa & Ferrero Rocher'];
+const flavours=['Milk Chocolate & Strawberry','White Chocolate & Strawberry','Kinder Bueno','Magic Stars','Maltesers','Rolo','Oreo','Biscoff','Pistachio','Ferrero Rocher','Kanafa','Kanafa & Strawberry'];
 function trays(kind){
  const base=kind==='cookie'?'Warm milk and white chocolate cookie':kind==='brownie'?'Two warm, gooey brownies':kind==='waffle'?'A warm Belgian waffle':'A warm crepe';
  const toppings=[
@@ -15,10 +15,9 @@ function trays(kind){
  'drizzled with pistachio sauce.',
  'drizzled with milk chocolate sauce, topped with ferrero rochers.',
  'drizzled with pistachio sauce, topped with pistachio kanafa.',
- 'drizzled with pistachio sauce, topped with pistachio kanafa and strawberries.',
- 'drizzled with pistachio sauce, topped with pistachio kanafa and Ferrero Rocher.'
+ 'drizzled with pistachio sauce, topped with pistachio kanafa and strawberries.'
  ];
- return flavours.map((name,i)=>[name,i===11?'7.50':i===12?'7.00':'6.50',`${base}, ${toppings[i]} ${served}`]);
+ return flavours.map((name,i)=>[name,i===9||i===10?'7.00':i===11?'7.50':'6.50',`${base}, ${toppings[i]} ${served}`]);
 }
 const menuGroups=[
  {label:'Cookies & sundaes',sections:[
@@ -114,7 +113,7 @@ const christmasItems = [
  ['After eight crepe','A warm crepe, drizzled with milk chocolate sauce, topped with after eights.'],
  ['Chocolate Orange hot chocolate','Velvety hot chocolate, with orange syrup, topped with whipped cream and Terry’s chocolate orange.'],
  ['After Eight hot chocolate','Velvety hot chocolate, with mint syrup, topped with whipped cream and after eights.']
-].map(([name,description])=>[name,name.toLowerCase().includes('hot chocolate')?'£5':'£7',`${description} ${served}`]);
+].map(([name,description])=>[name,name.toLowerCase().includes('hot chocolate')?'£5':'£7',name.toLowerCase().includes('hot chocolate')?description:`${description} ${served}`]);
 const christmasMenu={label:'Christmas menu',sections:[
  {title:'Christmas Menu',items:christmasItems}
 ]};

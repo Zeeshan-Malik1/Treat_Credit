@@ -15,6 +15,20 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     flake.style.setProperty('--snow-drift', `${-30 + Math.random() * 60}px`);
     snow.append(flake);
   }
+  const caneArt = '<svg viewBox="0 0 32 48" aria-hidden="true"><path d="M22 46V15a10 10 0 0 0-20 0v5" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M22 46V15a10 10 0 0 0-20 0v5" fill="none" stroke="#d94259" stroke-width="7" stroke-dasharray="8 7" stroke-linecap="round"/></svg>';
+  [12, 38, 66, 90].forEach((x, i) => {
+    const cane = document.createElement('span');
+    cane.className = 'falling-candy-cane';
+    cane.setAttribute('aria-hidden', 'true');
+    cane.innerHTML = caneArt;
+    cane.style.setProperty('--cane-x', `${x + (Math.random() * 4 - 2)}vw`);
+    cane.style.setProperty('--cane-y', `${Math.random() * 65}vh`);
+    cane.style.setProperty('--cane-delay', `${Math.random() * 900}ms`);
+    cane.style.setProperty('--cane-duration', `${13.3 + Math.random() * .7}s`);
+    cane.style.setProperty('--snow-drift', `${-22 + Math.random() * 44}px`);
+    cane.style.setProperty('--cane-size', `${23 + Math.random() * 11}px`);
+    snow.append(cane);
+  });
   document.body.append(snow);
   window.setTimeout(() => snow.remove(), 15000);
 
@@ -81,7 +95,7 @@ if(page==='menu'){
     active=(index+MENU.length)%MENU.length;
     const sheet=MENU[active];
     document.querySelector('#sheet-label').textContent=`MENU ${active+1} OF ${MENU.length}`;
-    document.querySelector('#menu-content').innerHTML=sheet.sections.map((section,i)=>`<section class="note${active===0?' christmas-note':''}">${active===0?`<span class="christmas-sticker ${i===0?'sticker-tree':'sticker-star'}" aria-hidden="true">${i===0?'🎄':'⭐'}</span>`:''}<h2>${section.title}</h2>${section.note?`<p class="note-description">${section.note}${section.upgrade?`<span class="note-upgrade">${section.upgrade}</span>`:''}</p>`:''}${section.items.map(([name,price,description])=>`<article class="menu-item"><div class="item-heading"><h3>${name}</h3>${price?`<span class="price-leader" aria-hidden="true"></span><span class="price">${price}</span>`:''}</div>${description?`<p>${description}</p>`:''}</article>`).join('')}${active===0?`<span class="christmas-sticker ${i===0?'sticker-candy':'sticker-tree'}" aria-hidden="true">${i===0?'🍬':'🎄'}</span>`:''}</section>`).join('');
+    document.querySelector('#menu-content').innerHTML=sheet.sections.map(section=>`<section class="note${active===0?' christmas-note':''}">${active===0?'<span class="christmas-sticker sticker-star" aria-hidden="true">⭐</span>':''}<h2>${section.title}</h2>${section.note?`<p class="note-description">${section.note}${section.upgrade?`<span class="note-upgrade">${section.upgrade}</span>`:''}</p>`:''}${section.items.map(([name,price,description])=>`<article class="menu-item"><div class="item-heading"><h3>${name}</h3>${price?`<span class="price-leader" aria-hidden="true"></span><span class="price">${price}</span>`:''}</div>${description?`<p>${description}</p>`:''}</article>`).join('')}${active===0?`<span class="christmas-sticker sticker-cane" aria-hidden="true"><svg viewBox="0 0 32 48"><path d="M22 46V15a10 10 0 0 0-20 0v5" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M22 46V15a10 10 0 0 0-20 0v5" fill="none" stroke="#d94259" stroke-width="7" stroke-dasharray="8 7" stroke-linecap="round"/></svg></span>`:''}</section>`).join('');
     history.replaceState(null,'',`#menu-${active+1}`);
     if(scroll)document.querySelector('.sheet-controls').scrollIntoView({block:'start'});
   }
