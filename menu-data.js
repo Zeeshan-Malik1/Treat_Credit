@@ -1,6 +1,6 @@
 // Transcribed from the supplied menu1–menu5.jpeg files. Prices retain source formatting.
 const served='Served with soft serve ice cream and whipped cream.';
-const flavours=['Milk Chocolate & Strawberry','White Chocolate & Strawberry','Kinder Bueno','Magic Stars','Maltesers','Rolo','Oreo','Biscoff','Pistachio','Ferrero Rocher','Kanafa','Kanafa & Strawberry'];
+const flavours=['Milk Chocolate & Strawberry','White Chocolate & Strawberry','Kinder Bueno','Magic Stars','Maltesers','Rolo','Oreo','Biscoff','Pistachio','Ferrero Rocher','Kanafa','Kanafa & Strawberry','Kanafa & Ferrero Rocher'];
 function trays(kind){
  const base=kind==='cookie'?'Warm milk and white chocolate cookie':kind==='brownie'?'Two warm, gooey brownies':kind==='waffle'?'A warm Belgian waffle':'A warm crepe';
  const toppings=[
@@ -15,22 +15,24 @@ function trays(kind){
  'drizzled with pistachio sauce.',
  'drizzled with milk chocolate sauce, topped with ferrero rochers.',
  'drizzled with pistachio sauce, topped with pistachio kanafa.',
- 'drizzled with pistachio sauce, topped with pistachio kanafa and strawberries.'
+ 'drizzled with pistachio sauce, topped with pistachio kanafa and strawberries.',
+ 'drizzled with pistachio sauce, topped with pistachio kanafa and Ferrero Rocher.'
  ];
- return flavours.map((name,i)=>[name,i===11?'6.50':i===10?'6.00':i===9?(kind==='brownie'?'': '6.00'):'5.50',`${base}, ${toppings[i]} ${served}`]);
+ return flavours.map((name,i)=>[name,i===11?'7.50':i===12?'7.00':'6.50',`${base}, ${toppings[i]} ${served}`]);
 }
 const menuGroups=[
  {label:'Cookies & sundaes',sections:[
   {title:'Warm Cookie Trays',items:trays('cookie')},
   {title:'Sundaes',items:[
-   ['Kinder Bueno','5.00','Soft serve ice cream, layered with white chocolate and hazelnut sauce and kinder bueno pieces.'],
-   ['Magic Stars','5.00','Soft serve ice cream, layered with milk chocolate sauce and magic stars.'],
-   ['Maltesers','5.00','Soft serve ice cream, layered with milk chocolate sauce and crushed maltesers.'],
-   ['Rolo','5.00','Soft serve ice cream, layered with milk chocolate sauce and rolos. Topped with whipped cream.'],
-   ['Oreo','5.00','Soft serve ice cream, layered with milk chocolate sauce and crushed oreos.'],
-   ['Biscoff','5.00','Soft serve ice cream, layered with biscoff sauce and biscoff crumbs.'],
+   ['Kinder Bueno','5.50','Soft serve ice cream, layered with white chocolate and hazelnut sauce and kinder bueno pieces.'],
+   ['Magic Stars','5.50','Soft serve ice cream, layered with milk chocolate sauce and magic stars.'],
+   ['Maltesers','5.50','Soft serve ice cream, layered with milk chocolate sauce and crushed maltesers.'],
+   ['Rolo','5.50','Soft serve ice cream, layered with milk chocolate sauce and rolos. Topped with whipped cream.'],
+   ['Oreo','5.50','Soft serve ice cream, layered with milk chocolate sauce and crushed oreos.'],
+   ['Biscoff','5.50','Soft serve ice cream, layered with biscoff sauce and biscoff crumbs.'],
    ['Ferrero Rocher','5.50','Soft serve ice cream, layered with milk chocolate sauce and crushed ferrero rochers.'],
-   ['Kanafa','5.50','Soft serve ice cream, layered with pistachio sauce and kanafa.']]},
+   ['Kanafa','5.50','Soft serve ice cream, layered with pistachio sauce and kanafa.'],
+   ['Kanafa & Ferrero Rocher','6.00','Soft serve ice cream, layered with pistachio kanafa, milk chocolate sauce and Ferrero Rocher.']]},
   {title:'Strawberry Pots',items:[
    ['Milk Chocolate','6.50','A cup of fresh strawberries smothered in milk chocolate.'],
    ['White Chocolate','6.50','A cup of fresh strawberries smothered in white chocolate.'],
@@ -38,14 +40,14 @@ const menuGroups=[
  ]},
  {label:'Bites & cakes',sections:[
   {title:'Brownie Bites',items:[
-   ['Milk Chocolate','£6','Bitesize brownies smothered with milk chocolate.'],
-   ['Milk Chocolate & Strawberry','£6.50','Bitesize brownies, layered with strawberries and smothered with milk chocolate.'],
-   ['Kanafa & Milk Chocolate','£6.50','Bitesize brownies, layered with pistachio kanafa and smothered with milk chocolate.'],
-   ['Kanafa, Milk Chocolate & Strawberry','£7','Bitesize brownies, layered with pistachio kanafa and strawberries, smothered with milk chocolate.'],
-   ['White Chocolate','£6','Bitesize brownies smothered with white chocolate.'],
-   ['White Chocolate & Strawberry','£6.50','Bitesize brownies, layered with strawberries and smothered with white chocolate.'],
-   ['Kanafa & White Chocolate','£6.50','Bitesize brownies, layered with pistachio kanafa and smothered with white chocolate.'],
-   ['Kanafa, White Chocolate & Strawberry','£7','Bitesize brownies, layered with pistachio kanafa and strawberries, smothered with white chocolate.']]},
+   ['Milk Chocolate','£6.50','Bitesize brownies smothered with milk chocolate.'],
+   ['Milk Chocolate & Strawberry','£7','Bitesize brownies, layered with strawberries and smothered with milk chocolate.'],
+   ['Kanafa & Milk Chocolate','£7','Bitesize brownies, layered with pistachio kanafa and smothered with milk chocolate.'],
+   ['Kanafa, Milk Chocolate & Strawberry','£7.50','Bitesize brownies, layered with pistachio kanafa and strawberries, smothered with milk chocolate.'],
+   ['White Chocolate','£6.50','Bitesize brownies smothered with white chocolate.'],
+   ['White Chocolate & Strawberry','£7','Bitesize brownies, layered with strawberries and smothered with white chocolate.'],
+   ['Kanafa & White Chocolate','£7','Bitesize brownies, layered with pistachio kanafa and smothered with white chocolate.'],
+   ['Kanafa, White Chocolate & Strawberry','£7.50','Bitesize brownies, layered with pistachio kanafa and strawberries, smothered with white chocolate.']]},
   {title:'Canned Matilda Cakes',note:'Upgrade to crunch cake for £1',items:[
    ['Classic Matilda Cake','£5.50','Warm chocolate fudge cake, layered with chocolate ganache, sealed in a can.'],
    ['Kinder Matilda Cake','£6','Warm chocolate fudge cake, layered with chocolate ganache and kinder sauce, sealed in a can.'],
@@ -54,14 +56,14 @@ const menuGroups=[
  ]},
  {label:'Matcha & coffee',sections:[
   {title:'Matcha (Iced/Hot)',note:'Iced matcha & iced lattes are canned. Upgrade to oat milk for 50p',items:[
-   ['Classic','4.50','Ceremonial grade matcha, with milk.'],
-   ['White Chocolate','5.00','Ceremonial grade matcha, with white chocolate sauce.'],
-   ['Vanilla','5.00','Ceremonial grade matcha, with vanilla syrup.'],
-   ['Strawberry','5.00','Ceremonial grade matcha, with strawberry sauce.'],
-   ['Cherry','5.00','Ceremonial grade matcha, with cherry sauce.'],
-   ['Mango','5.00','Ceremonial grade matcha, with mango sauce.'],
-   ['Pistachio','5.00','Ceremonial grade matcha, with pistachio sauce.'],
-   ['Kinder Bueno','5.00','Ceremonial grade matcha, with white chocolate and hazelnut sauce.']]},
+   ['Classic','5.00','Ceremonial grade matcha, with milk.'],
+   ['White Chocolate','5.50','Ceremonial grade matcha, with white chocolate sauce.'],
+   ['Vanilla','5.50','Ceremonial grade matcha, with vanilla syrup.'],
+   ['Strawberry','5.50','Ceremonial grade matcha, with strawberry sauce.'],
+   ['Cherry','5.50','Ceremonial grade matcha, with cherry sauce.'],
+   ['Mango','5.50','Ceremonial grade matcha, with mango sauce.'],
+   ['Pistachio','5.50','Ceremonial grade matcha, with pistachio sauce.'],
+   ['Kinder Bueno','5.50','Ceremonial grade matcha, with white chocolate and hazelnut sauce.']]},
   {title:'Latte (Iced/Hot)',note:'Iced matcha & iced lattes are canned. Upgrade to oat milk for 50p',items:[
    ['Classic','4.00','Smooth espresso with milk.'],
    ['White Chocolate','4.50','Smooth espresso with milk, and white chocolate sauce.'],
@@ -70,15 +72,17 @@ const menuGroups=[
    ['Kinder Bueno','4.50','Smooth espresso with milk, and white chocolate and hazelnut sauce.'],
    ['Pistachio','4.50','Smooth espresso with milk, and pistachio sauce.']]},
   {title:'Hot Chocolate',items:[
-   ['Classic','4.00','Velvety hot chocolate, topped with whipped cream.'],
-   ['Caramel','4.50','Velvety hot chocolate, with caramel syrup, topped with whipped cream.'],
-   ['Biscoff','4.50','Velvety hot chocolate, with biscoff sauce, topped with whipped cream.'],
-   ['Kinder','4.50','Velvety hot chocolate, with white chocolate and hazelnut sauce, topped with whipped cream.'],
-   ['Pistachio','4.50','Velvety hot chocolate, with pistachio sauce, topped with whipped cream.'],
-   ['Magic Stars','4.50','Velvety hot chocolate, topped with whipped cream and magic stars.'],
-   ['Maltesers','4.50','Velvety hot chocolate, topped with whipped cream and crushed maltesers.'],
+   ['Classic','4.50','Velvety hot chocolate, topped with whipped cream.'],
+   ['Caramel','5.00','Velvety hot chocolate, with caramel syrup, topped with whipped cream.'],
+   ['Biscoff','5.00','Velvety hot chocolate, with biscoff sauce, topped with whipped cream.'],
+   ['Kinder','5.00','Velvety hot chocolate, with white chocolate and hazelnut sauce, topped with whipped cream.'],
+   ['Pistachio','5.00','Velvety hot chocolate, with pistachio sauce, topped with whipped cream.'],
+   ['Magic Stars','5.00','Velvety hot chocolate, topped with whipped cream and magic stars.'],
+   ['Maltesers','5.00','Velvety hot chocolate, topped with whipped cream and crushed maltesers.'],
    ['Rolo','5.00','Velvety hot chocolate, with caramel syrup, topped with whipped cream and rolos.'],
-   ['Oreo','4.50','Velvety hot chocolate, topped with whipped cream and oreos.']]}
+   ['Oreo','5.00','Velvety hot chocolate, topped with whipped cream and oreos.'],
+   ['Chocolate Orange','5.00','Velvety hot chocolate, with orange syrup, topped with whipped cream and Terry’s chocolate orange.'],
+   ['After Eight','5.00','Velvety hot chocolate, with mint syrup, topped with whipped cream and after eights.']]}
  ]},
  {label:'Shakes & drinks',sections:[
   {title:'Milkshakes',items:[
@@ -99,4 +103,21 @@ const menuGroups=[
 
 const categoryOrder = ['Brownie Trays', 'Warm Cookie Trays', 'Waffles', 'Crepes', 'Strawberry Pots', 'Sundaes', 'Brownie Bites', 'Canned Matilda Cakes', 'Glitter Mocktails', 'Matcha (Iced/Hot)', 'Latte (Iced/Hot)', 'Hot Chocolate', 'Milkshakes', 'Soft Drinks', 'Red Bull'];
 const menuSections = menuGroups.flatMap(group => group.sections);
-const MENU = categoryOrder.map(title => ({label: title, sections: [menuSections.find(section => section.title === title)]}));
+const christmasItems = [
+ ['Chocolate orange brownie tray','Two warm, gooey brownies, drizzled with milk chocolate sauce, topped with Terry’s chocolate orange.'],
+ ['After eight brownie tray','Two warm, gooey brownies, drizzled with milk chocolate sauce, topped with after eights.'],
+ ['Chocolate orange cookie tray','Warm milk and white chocolate cookie, drizzled with milk chocolate sauce, topped with Terry’s chocolate orange.'],
+ ['After eight cookie tray','Warm milk and white chocolate cookie, drizzled with milk chocolate sauce, topped with after eights.'],
+ ['Chocolate orange waffle','A warm Belgian waffle, drizzled with milk chocolate sauce, topped with Terry’s chocolate orange.'],
+ ['After eight waffle','A warm Belgian waffle, drizzled with milk chocolate sauce, topped with after eights.'],
+ ['Chocolate orange crepe','A warm crepe, drizzled with milk chocolate sauce, topped with Terry’s chocolate orange.'],
+ ['After eight crepe','A warm crepe, drizzled with milk chocolate sauce, topped with after eights.']
+].map(([name,description])=>[name,'£7',`${description} ${served}`]);
+const christmasMenu={label:'Christmas menu',sections:[
+ {title:'Christmas Menu',items:christmasItems},
+ {title:'Christmas Hot Chocolate',items:[
+  ['Chocolate Orange','£5','Velvety hot chocolate, with orange syrup, topped with whipped cream and Terry’s chocolate orange.'],
+  ['After Eight','£5','Velvety hot chocolate, with mint syrup, topped with whipped cream and after eights.']
+ ]}
+]};
+const MENU = [christmasMenu,...categoryOrder.map(title => ({label: title, sections: [menuSections.find(section => section.title === title)]}))];

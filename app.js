@@ -1,4 +1,66 @@
 const page = document.body.dataset.page;
+// A brief, decorative snow burst and a gentle three-note bell jingle.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const snow = document.createElement('div');
+  snow.className = 'festive-snow';
+  snow.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 30; i++) {
+    const flake = document.createElement('span');
+    flake.textContent = Math.random() < .5 ? '❄' : '❅';
+    flake.style.setProperty('--snow-x', `${Math.random() * 100}vw`);
+    flake.style.setProperty('--snow-delay', `${Math.random() * 180}ms`);
+    flake.style.setProperty('--snow-size', `${12 + Math.random() * 18}px`);
+    snow.append(flake);
+  }
+  document.body.append(snow);
+  window.setTimeout(() => snow.remove(), 1000);
+
+  let jinglePlayed = false;
+  const playJingle = () => {
+    if (jinglePlayed) return;
+    jinglePlayed = true;
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const context = new AudioContext();
+      const notes = [659.25, 783.99, 987.77];
+      notes.forEach((frequency, i) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        const start = context.currentTime + i * .2;
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.0001, start);
+        gain.gain.exponentialRampToValueAtTime(.09, start + .025);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + .48);
+        oscillator.connect(gain).connect(context.destination);
+        oscillator.start(start);
+        oscillator.stop(start + .5);
+      });
+      window.setTimeout(() => context.close(), 1200);
+    } catch { /* Audio is optional when unavailable or blocked. */ }
+  };
+  try {
+    const attempt = window.AudioContext || window.webkitAudioContext;
+    if (!attempt) throw new Error('Web Audio unavailable');
+    const context = new attempt();
+    if (context.state === 'running') {
+      context.close();
+      playJingle();
+    } else {
+      context.close();
+      throw new Error('Autoplay blocked');
+    }
+  } catch {
+    const firstInteraction = () => {
+      window.removeEventListener('click', firstInteraction);
+      window.removeEventListener('keydown', firstInteraction);
+      playJingle();
+    };
+    window.addEventListener('click', firstInteraction, {once: true});
+    window.addEventListener('keydown', firstInteraction, {once: true});
+  }
+}
 const links = [['home','Home','index.html'],['menu','Menu','menu.html'],['order','Order','order.html'],['contact','Contact','contact.html']];
 document.querySelector('#header').innerHTML = `<div class="nav-wrap"><a class="logo" href="index.html" aria-label="Treat Credit home"><img src="images/logo.png" alt="Treat Credit" width="83" height="83"></a><nav aria-label="Main navigation">${links.map(([key,label,url])=>`<a href="${url}" ${key===page?'aria-current="page"':''}>${label}</a>`).join('')}</nav></div>`;
 document.querySelector('#footer').innerHTML = `<div class="footer-wrap"><a class="footer-brand" href="index.html">Treat Credit<span class="pink">.</span></a><small>© ${new Date().getFullYear()} Treat Credit · Billingham</small><nav aria-label="Footer navigation">${links.map(([,label,url])=>`<a href="${url}">${label}</a>`).join('')}</nav></div>`;
@@ -10,7 +72,7 @@ if(page==='menu'){
     active=(index+MENU.length)%MENU.length;
     const sheet=MENU[active];
     document.querySelector('#sheet-label').textContent=`MENU ${active+1} OF ${MENU.length}`;
-    document.querySelector('#menu-content').innerHTML=sheet.sections.map(section=>`<section class="note"><h2>${section.title}</h2>${section.note?`<p class="note-description">${section.note}${section.upgrade?`<span class="note-upgrade">${section.upgrade}</span>`:''}</p>`:''}${section.items.map(([name,price,description])=>`<article class="menu-item"><div class="item-heading"><h3>${name}</h3>${price?`<span class="price-leader" aria-hidden="true"></span><span class="price">${price}</span>`:''}</div>${description?`<p>${description}</p>`:''}</article>`).join('')}</section>`).join('');
+    document.querySelector('#menu-content').innerHTML=sheet.sections.map(section=>`<section class="note${active===0?' christmas-note':''}"><h2>${active===0?'<span class="christmas-icons" aria-hidden="true">🎄 ⭐</span> ':''}${section.title}${active===0?' <span class="christmas-icons" aria-hidden="true">⭐ 🍬</span>':''}</h2>${section.note?`<p class="note-description">${section.note}${section.upgrade?`<span class="note-upgrade">${section.upgrade}</span>`:''}</p>`:''}${section.items.map(([name,price,description])=>`<article class="menu-item"><div class="item-heading"><h3>${name}</h3>${price?`<span class="price-leader" aria-hidden="true"></span><span class="price">${price}</span>`:''}</div>${description?`<p>${description}</p>`:''}</article>`).join('')}</section>`).join('');
     history.replaceState(null,'',`#menu-${active+1}`);
     if(scroll)document.querySelector('.sheet-controls').scrollIntoView({block:'start'});
   }

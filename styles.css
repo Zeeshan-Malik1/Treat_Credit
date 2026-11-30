@@ -85,6 +85,12 @@
 @media(max-width:600px){.nav-wrap nav a{font-size:15px}.nav-wrap nav{gap:14px}.compact-title h1{font-size:29px}.note h2{font-size:31px}.item-heading h3{font-size:21px}}
 @media(max-width:360px){.nav-wrap{gap:10px}.nav-wrap nav{gap:10px}.nav-wrap nav a{font-size:14px}.menu-main .compact-title h1{font-size:24px}.menu-main .note h2{font-size:28px}.item-heading h3{font-size:20px}.price-leader{flex-basis:14px}.item-heading{gap:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.festive-snow{position:fixed;inset:0;z-index:10000;overflow:hidden;pointer-events:none}
+.festive-snow span{position:absolute;left:var(--snow-x);top:-28px;color:#fff;font-size:var(--snow-size);line-height:1;text-shadow:0 1px 5px #9a7d8866;animation:snow-burst .82s ease-in var(--snow-delay) forwards;will-change:transform,opacity}
+@keyframes snow-burst{0%{transform:translate3d(0,-2vh,0) rotate(0deg);opacity:0}12%{opacity:.95}78%{opacity:.8}100%{transform:translate3d(12px,108vh,0) rotate(220deg);opacity:0}}
+.christmas-icons{display:inline-flex;align-items:center;gap:.28em;white-space:nowrap;font-family:Arial,sans-serif;font-size:.65em;letter-spacing:0;vertical-align:.1em}
+.christmas-note h2{color:#842d43}
+@media(prefers-reduced-motion:reduce){.festive-snow{display:none}}
 
 /* One category per menu page, with centered text-only calls to action. */
 #menu-content{grid-template-columns:minmax(0,1fr);max-width:650px}
