@@ -103,6 +103,8 @@ const menuGroups=[
 const categoryOrder = ['Brownie Trays', 'Warm Cookie Trays', 'Waffles', 'Crepes', 'Strawberry Pots', 'Sundaes', 'Brownie Bites', 'Canned Matilda Cakes', 'Glitter Mocktails', 'Matcha (Iced/Hot)', 'Latte (Iced/Hot)', 'Hot Chocolate', 'Milkshakes', 'Soft Drinks', 'Red Bull'];
 const menuSections = menuGroups.flatMap(group => group.sections);
 const christmasItems = [
+ ['Chocolate Orange Milkshake','A creamy chocolate orange milkshake, topped with whipped cream.'],
+ ['After Eight Milkshake','A creamy mint chocolate milkshake, topped with whipped cream.'],
  ['Chocolate orange brownie tray','Two warm, gooey brownies, drizzled with milk chocolate sauce, topped with Terry’s chocolate orange.'],
  ['After eight brownie tray','Two warm, gooey brownies, drizzled with milk chocolate sauce, topped with after eights.'],
  ['Chocolate orange cookie tray','Warm milk and white chocolate cookie, drizzled with milk chocolate sauce, topped with Terry’s chocolate orange.'],
@@ -113,7 +115,12 @@ const christmasItems = [
  ['After eight crepe','A warm crepe, drizzled with milk chocolate sauce, topped with after eights.'],
  ['Chocolate Orange hot chocolate','Velvety hot chocolate, with orange syrup, topped with whipped cream and Terry’s chocolate orange.'],
  ['After Eight hot chocolate','Velvety hot chocolate, with mint syrup, topped with whipped cream and after eights.']
-].map(([name,description])=>[name,name.toLowerCase().includes('hot chocolate')?'£5':'£7',name.toLowerCase().includes('hot chocolate')?description:`${description} ${served}`]);
+].map(([name,description])=>{
+ const lower=name.toLowerCase();
+ const price=lower.includes('hot chocolate')?'£5':lower.includes('milkshake')?'£5.50':'£7';
+ const servedWithDessert= !lower.includes('hot chocolate')&&!lower.includes('milkshake');
+ return [name,price,servedWithDessert?`${description} ${served}`:description];
+});
 const christmasMenu={label:'Christmas menu',sections:[
  {title:'Christmas Menu',items:christmasItems}
 ]};
