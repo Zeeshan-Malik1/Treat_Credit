@@ -170,3 +170,33 @@
  .queue-welcome .button{padding:10px 20px}
  .queue-signoff{margin-top:6px;transform:none}
 }
+
+/* Christmas opening times announcement */
+.christmas-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px max(7%,calc((100vw - 1160px)/2));background:var(--pink);color:var(--brown);border-block:1px solid #482f2426}
+.christmas-banner h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1px;margin:8px 0}
+.christmas-banner p{margin:0;max-width:660px;font-size:15px}
+.christmas-banner .button{flex:none;background:var(--brown);border-color:var(--brown)}
+.christmas-banner-spark{position:absolute;right:5%;top:10px;color:#c43d69;font-size:32px}
+.christmas-side-link{position:fixed;z-index:5;right:0;top:48%;transform:translateY(-50%);display:flex;align-items:center;gap:9px;padding:13px 15px 13px 12px;border:1px solid var(--brown);border-right:0;border-radius:14px 0 0 14px;background:var(--cream);color:var(--brown);box-shadow:0 4px 18px #48231024;font-size:13px;font-weight:700}
+.christmas-side-link span{color:#c43d69;font-size:18px}
+.christmas-side-link:hover{background:var(--pink)}
+.hours-page{max-width:1240px;margin:auto;padding:0 5% 80px}
+.hours-page .page-title{padding-bottom:35px}
+.hours-page .page-title h1{font-size:clamp(42px,6vw,68px)}
+.holiday-hours{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);align-items:start;gap:clamp(28px,5vw,70px);padding:35px;background:var(--pink);border-radius:5px 70px 5px 5px}
+.holiday-copy h2,.regular-hours h2{font-size:clamp(34px,4vw,48px);letter-spacing:-1px;margin:10px 0 15px}
+.holiday-copy>p,.regular-hours>div>p{font-size:15px;max-width:580px}
+.holiday-table-wrap{overflow-x:auto;margin-top:25px}
+.holiday-table{width:100%;border-collapse:collapse;font-size:14px}
+.holiday-table th,.holiday-table td{padding:12px 10px;border-bottom:1px solid #482f2433;text-align:left}
+.holiday-table thead th{font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.holiday-table tbody th{font-weight:500}
+.holiday-table tbody td{text-align:right;white-space:nowrap}
+.holiday-table .closed{color:#842d43;background:#f4bacd;font-weight:700}
+.holiday-poster{margin:0;text-align:center}
+.holiday-poster img{display:block;width:100%;max-width:420px;max-height:780px;object-fit:contain;margin:auto;border-radius:4px;box-shadow:0 8px 25px #4823101c}
+.holiday-poster figcaption{font-size:12px;margin-top:12px}
+.regular-hours{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:75px 4% 20px}
+.regular-hours .hours dl div{border-color:#482f2433}
+@media(max-width:760px){.christmas-banner{align-items:flex-start;flex-direction:column;padding:30px 7%;gap:20px}.christmas-banner .button{padding:14px 20px}.holiday-hours{grid-template-columns:1fr;padding:25px 20px;border-radius:5px 42px 5px 5px}.holiday-poster img{max-height:680px;max-width:360px}.regular-hours{grid-template-columns:1fr;gap:20px;padding:55px 3% 10px}.holiday-table th,.holiday-table td{padding:11px 5px;font-size:12px}}
+@media(max-width:430px){.christmas-side-link{top:auto;bottom:14px;right:12px;transform:none;border:1px solid var(--brown);border-radius:999px;padding:11px 14px;background:var(--cream);box-shadow:0 4px 18px #48231036}.hours-page{padding-inline:4%}.holiday-table th,.holiday-table td{font-size:11px}.holiday-table th:first-child{max-width:220px}.holiday-table td{white-space:normal}}

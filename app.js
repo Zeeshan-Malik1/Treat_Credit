@@ -1,7 +1,8 @@
 const page = document.body.dataset.page;
-const links = [['home','Home','index.html'],['menu','Menu','menu.html'],['order','Order','order.html'],['contact','Contact','contact.html']];
+const links = [['home','Home','index.html'],['menu','Menu','menu.html'],['hours','Opening times','opening-times.html'],['order','Order','order.html'],['contact','Contact','contact.html']];
 document.querySelector('#header').innerHTML = `<div class="nav-wrap"><a class="logo" href="index.html" aria-label="Treat Credit home"><img src="images/logo.png" alt="Treat Credit" width="83" height="83"></a><nav aria-label="Main navigation">${links.map(([key,label,url])=>`<a href="${url}" ${key===page?'aria-current="page"':''}>${label}</a>`).join('')}</nav></div>`;
 document.querySelector('#footer').innerHTML = `<div class="footer-wrap"><a class="footer-brand" href="index.html">Treat Credit<span class="pink">.</span></a><small>© ${new Date().getFullYear()} Treat Credit · Billingham</small><nav aria-label="Footer navigation">${links.map(([,label,url])=>`<a href="${url}">${label}</a>`).join('')}</nav></div>`;
+document.body.insertAdjacentHTML('beforeend','<a class="christmas-side-link" href="opening-times.html#christmas-hours"><span aria-hidden="true">✦</span> Check Christmas times</a>');
 const hours = [['Monday','Closed'],['Tuesday','Closed'],['Wednesday','4:30 pm – 12:00 am'],['Thursday','4:30 pm – 12:00 am'],['Friday','4:30 pm – 1:00 am'],['Saturday','4:30 pm – 1:00 am'],['Sunday','4:30 pm – 12:00 am']];
 document.querySelectorAll('[data-hours]').forEach(el=>el.innerHTML=`<dl>${hours.map(([day,time])=>`<div><dt>${day}</dt><dd>${time}</dd></div>`).join('')}</dl>`);
 if(page==='menu'){
