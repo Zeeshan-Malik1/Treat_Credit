@@ -30,8 +30,7 @@ const menuGroups=[
    ['Oreo','5.50','Soft serve ice cream, layered with milk chocolate sauce and crushed oreos.'],
    ['Biscoff','5.50','Soft serve ice cream, layered with biscoff sauce and biscoff crumbs.'],
    ['Ferrero Rocher','5.50','Soft serve ice cream, layered with milk chocolate sauce and crushed ferrero rochers.'],
-   ['Kanafa','5.50','Soft serve ice cream, layered with pistachio sauce and kanafa.'],
-   ['Kanafa & Ferrero Rocher','6.00','Soft serve ice cream, layered with pistachio kanafa, milk chocolate sauce and Ferrero Rocher.']]},
+   ['Kanafa','5.50','Soft serve ice cream, layered with pistachio sauce and kanafa.']]},
   {title:'Strawberry Pots',items:[
    ['Milk Chocolate','6.50','A cup of fresh strawberries smothered in milk chocolate.'],
    ['White Chocolate','6.50','A cup of fresh strawberries smothered in white chocolate.'],
